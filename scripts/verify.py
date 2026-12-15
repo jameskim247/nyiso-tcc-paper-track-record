@@ -209,10 +209,35 @@ def write(root,a):
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(value);changed.append(path)
     return changed
+def proofs(root,a):
+    import datetime as dt
+    from calendar import monthrange
+    from zoneinfo import ZoneInfo
+    if max(a).day!=monthrange(max(a).year,max(a).month)[1]:raise ValueError('Partial delivery')
+    required={d.strftime('%Y%m') for d in a if d>=date(2027,2,1)}
+    directory=root/'proof/receipts'
+    manifest={}
+    for info in directory.glob('*.csv'):
+        et=ZoneInfo('America/New_York')
+        with info.open(newline='',encoding='utf8') as src:
+            row,=csv.DictReader(src)
+        m=row['auction']
+        if not re.fullmatch(r'20[0-9]{2}(0[1-9]|1[0-2])',m) or info.stem!=m or m<'202702':raise ValueError('Invalid auction')
+        key=row['commitment']
+        if key in manifest or not re.fullmatch('[a-f0-9]{64}',key):raise ValueError('Invalid or reused digest')
+        opens,closes=[dt.datetime.fromisoformat(row[k]) for k in ('opens_utc','closes_utc')]
+        if any(x.utcoffset()!=dt.timedelta(0) for x in (opens,closes)):raise ValueError('Expected UTC timestamps')
+        prior=(dt.datetime.strptime(m,'%Y%m').date()-DAY).strftime('%Y%m')
+        if not opens<closes or any(x.astimezone(et).strftime('%Y%m')!=prior for x in (opens,closes)):raise ValueError('Wrong auction window')
+        manifest[key]=(opens,closes)
+        required.discard(m)
+    if required or set(manifest)!={f.stem for f in directory.glob('*.tsr')}:raise ValueError('Missing or unindexed decision proof')
+    return manifest
 def verify(root=ROOT):
     a=sources(root)
     for key,value in build(a).items():
         if (root/key).read_bytes()!=value:raise ValueError('Inconsistent output '+key)
+    windows=proofs(root,a)
     receipts=list((root/'proof/receipts').glob('*.tsr'))
     for f in receipts:
         if not re.fullmatch('[a-f0-9]{64}',f.stem):raise ValueError('Unexpected receipt')
@@ -220,5 +245,11 @@ def verify(root=ROOT):
         ca=git/'mingw64/etc/ssl/certs/ca-bundle.crt'
         trust=['-CAfile',str(ca)] if sys.platform=='win32' else ['-CApath','/etc/ssl/certs']
         subprocess.run([shutil.which('openssl') or str(git/'usr/bin/openssl.exe'),'ts','-verify','-digest',f.stem,'-in',str(f),*trust],check=True,capture_output=True)
+        import datetime as dt
+        text=subprocess.check_output([shutil.which('openssl') or str(git/'usr/bin/openssl.exe'),'ts','-reply','-in',str(f),'-text'],stderr=subprocess.PIPE).decode()
+        raw=re.search(r'Time stamp: (.+?) GMT',text)[1]
+        issued=dt.datetime.strptime(re.sub(r'\.\d+$','',raw),'%b %d %H:%M:%S %Y').replace(tzinfo=dt.timezone.utc)
+        start,end=windows[f.stem]
+        if not start<=issued<end:raise ValueError('Receipt outside auction')
     print('Validated',len(a),'days, all reports and',len(receipts),'signed receipts.')
 if __name__=='__main__':verify()
