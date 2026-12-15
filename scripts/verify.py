@@ -96,7 +96,7 @@ class Canvas:
         return pdf+b'xref\n0 7\n0000000000 65535 f \n'+b''.join(b'%010d 00000 n \n'%k for k in offsets)+b'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n'%start
 def graph(a,cv,dx=0,dy=0):
     seq=list(trail(a))
-    def x(i):return dx+63+481*i/(len(seq)-1)
+    def x(i):return dx+63+481*(seq[i][0]-seq[0][0]).days/(seq[-1][0]-seq[0][0]).days
     def text(u,v,*args):cv.text(dx+u,dy+v,*args)
     for k,top,height,color,title in [(2,32,91,teal,'Cumulative P&L'),(3,156,54,red,'Drawdown')]:
         text(13,top-12,title,10,True)
@@ -127,7 +127,8 @@ def build(a):
     if not a or min(a)!=date(2023,1,1) or list(a)!=sorted(a) or (max(a)+DAY).day!=1:raise ValueError('Invalid calendar')
     dates=[min(a)+i*DAY for i in range((max(a)-min(a)).days+1)]
     missing=set(dates)-set(a)
-    if missing:raise ValueError('Unexpected gap')
+    if missing and missing!={date(2026,12,1)+i*DAY for i in range(62)}:raise ValueError('Unexpected gap')
+    if max(a)>date(2026,11,30) and not missing:raise ValueError('Unaudited bridge')
     if {(d.year,d.month) for d in missing}&{(d.year,d.month) for d in a}:raise ValueError('Partial month')
     months=group(a,lambda d:(d.year,d.month))
     years=group(a,lambda d:d.year)
@@ -171,7 +172,7 @@ def build(a):
         record='## Performance\n\n'+headline+'\n\n'+metrics+'\n\n## Cumulative P&L and drawdown\n\n![Daily cumulative P&L and drawdown]('+rel+GRAPH+')\n\n## Annual results\n\n'+annual_table
         foot='## Risk\n\n'+risk+' [Annual risk breakdown]('+rel+'data/risk/stress.csv)\n\n'+BASIS
         foot+=" Hypothetical returns multiply modeled net P&L by three, including losses. Awards use shared endpoint limits. Capacity at this scale is unverified. No actual awards. Data through November 2026 are retrospective."
-        if missing:foot+=' Blank calendar months are excluded from performance calculations.'
+        if missing:foot+=' December 2026 and January 2027 have no timely decisions and are excluded. Paper results start in February 2027 with no inherited positions. The opening month covers prompt bids only.'
         if not home:
             foot+='\n\n## How to read the figures\n\n'+terms+' '+definition+' The daily ledger groups '+NAME+' by delivery date. Weekly and monthly results sum those same daily amounts. Reported periods include scheduled idle days.'
             foot+=' Daily P&L uses hourly day-ahead congestion. Auction payments and fees are allocated across delivery hours. Data may include revisions.'
