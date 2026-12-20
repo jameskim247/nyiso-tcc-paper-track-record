@@ -7,6 +7,8 @@ from hashlib import sha256
 import csv,io,json,math,re,shutil,subprocess,sys,zlib
 from xml.sax.saxutils import escape
 
+NOTICE='**Restated December 20, 2026.** Results through November 2026 are retrospective. The model fills strictly competitive bids at historical prices. Actual awards, prices and returns may differ. This replaces the prior dollar multiplier. The simulation sizes whole MW proportionally within each delivery group before clearing. Results include the resulting gains and losses once. Shared endpoint limits would materially reduce simulated income.'
+NOTICE_PDF='Restated simulation through Nov 2026. Full competitive fills at historical prices. Capacity unverified.'
 MARKET='NYISO'
 PRODUCT='TCC'
 NAME='Transmission Congestion Contracts'
@@ -156,7 +158,7 @@ def build(a):
     high=min(a,key=a.get);bad=min(months,key=lambda v:sum(v.values()))
     yearrows=[(str(min(g).year)+((' to '+end.strftime('%b')) if max(g)==end and end.month<12 else ''),*stats(g)) for g in years]
     yearrows.append(('Total',total,sr,dd))
-    intro='**Hypothetical NYISO results at 3× modeled net P&L. No live trades.**'
+    intro='**Hypothetical NYISO results. No live trades.**'
     title='CurrentIQ | '+MARKET+' '+PRODUCT+' Trading'
     terms='Sharpe uses mean monthly net P&L divided by its sample standard deviation, annualized with √12.'
     definition='Drawdown measures the decline from the previous cumulative P&L peak. Annual rows reset each January.'
@@ -169,9 +171,10 @@ def build(a):
         rel='' if home else '../../'
         links=f'[Investor brief (PDF)]({rel+BRIEF}) · '+(f'[Investor overview]({OVERVIEW})' if home else '[Record](../../README.md)')
         heading='# '+title+'\n\n'+intro+'\n\n'+links+'\n\n'
+        heading+='> '+NOTICE+'\n\n'
         record='## Performance\n\n'+headline+'\n\n'+metrics+'\n\n## Cumulative P&L and drawdown\n\n![Daily cumulative P&L and drawdown]('+rel+GRAPH+')\n\n## Annual results\n\n'+annual_table
         foot='## Risk\n\n'+risk+' [Annual risk breakdown]('+rel+'data/risk/stress.csv)\n\n'+BASIS
-        foot+=" Hypothetical returns multiply modeled net P&L by three, including losses. Awards use shared endpoint limits. Capacity at this scale is unverified. No actual awards. Data through November 2026 are retrospective."
+
         if missing:foot+=' December 2026 and January 2027 have no timely decisions and are excluded. Paper results start in February 2027 with no inherited positions. The opening month covers prompt bids only.'
         if not home:
             foot+='\n\n## How to read the figures\n\n'+terms+' '+definition+' The daily ledger groups '+NAME+' by delivery date. Weekly and monthly results sum those same daily amounts. Reported periods include scheduled idle days.'
@@ -181,6 +184,7 @@ def build(a):
     cv=Canvas();t=cv.text
     t(40,39,'CurrentIQ',14,True,teal);t(442,39,'INVESTOR BRIEF    /    USD',9,True,slate);cv.rule(40,54,572,54)
     t(40,91,MARKET+' '+PRODUCT+' Trading',26,True);t(40,113,headline,10,False,slate)
+    t(40,130,NOTICE_PDF,9,True,red)
     for u,k,v in [(40,'NET P&L',usd(total)),(237,'ANNUALIZED SHARPE',format(sr,'.3f')),(410,'MAXIMUM DAILY DRAWDOWN',usd(dd))]:
         t(u,146,k,8,True,slate);t(u,173,v,19,True,teal if u<410 else red)
     cv.rule(40,191,572,191);graph(a,cv,26,197)
@@ -196,7 +200,7 @@ def build(a):
     t(40,670,BASIS,9,False,slate)
     t(40,688,'Sharpe uses mean monthly net P&L divided by its sample standard deviation and multiplied by the square root of 12.',9,False,slate)
     t(40,704,'Drawdown uses daily cumulative P&L. Annual rows reset each January. Actual results can differ from the simulation.',9,False,slate)
-    t(40,720,'3x hypothetical net P&L. Capacity unverified. Historical through Nov 2026. No actual awards.',9,False,slate)
+    t(40,720,'Whole MW are sized before clearing. Results exclude December 2026 and January 2027.',9,False,slate)
     cv.rule(40,736,572,736);t(40,755,'CurrentIQ     /     '+MARKET+' '+PRODUCT+'     /     '+NAME,9,True,teal)
     files[BRIEF]=cv.page()
     files['proof/records.sha256']=''.join(f'{digest(b)}  {k}\n' for k,b in sorted(files.items())).encode()
