@@ -1,39 +1,36 @@
-# CurrentIQ | NYISO TCC Trading
+# CurrentIQ · NYISO TCC Trading
 
-**Hypothetical NYISO results. No live trades.**
+The strategy seeks compensation for carrying congestion across overlapping delivery periods.
 
-[Investor brief (PDF)](data/docs/currentiq-nyiso-tcc-investor-brief.pdf) · [Investor overview](data/docs/nyiso-tcc-investor-overview.md)
+**Simulated results · January 1, 2023 – November 30, 2026 · 47 months**  
+After modeled auction execution and settlement charges. We selected this strategy after reviewing the historical period.
 
-> **Restated December 20, 2026.** Results through November 2026 are retrospective. The model fills strictly competitive bids at historical prices. Actual awards, prices and returns may differ. This replaces the prior dollar multiplier. The simulation sizes whole MW proportionally within each delivery group before clearing. Results include the resulting gains and losses once. Shared endpoint limits would materially reduce simulated income.
+[One-page brief](investor-brief.pdf) · [Records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-ftr-trading)
 
-## Performance
+## Results
 
-January 2023 – November 2026 · 47 delivery months · Simulated results in USD
+| Strategy | P&L / year | Sharpe | ROC | Max drawdown | Worst month | Positive months |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **[Core](data/strategies/core/monthly.csv)** | $761,781 | 2.03 | 25.78% | -5.95% | -$154,158 | 38 / 47 |
 
-| Net P&L | Annualized Sharpe | Maximum daily drawdown |
-|---:|---:|---:|
-| **$2,178,817** | **1.595** | **-$334,584** |
+P&L, Sharpe and return on capital (ROC) are annualized. The largest month-end drawdown was -$175,763 on $2,954,747 of modeled funding. Intramonth losses can be larger.
 
-## Cumulative P&L and drawdown
+![Cumulative simulated P&L and month-end drawdown](assets/performance.png)
 
-![Daily cumulative P&L and drawdown](data/docs/assets/performance.svg)
+## Trading P&L by year
 
-## Annual results
+| Strategy | 2023 | 2024 | 2025 | 2026 to Nov | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Core | $1,742,247 | $299,154 | $644,231 | $298,011 | $2,983,642 |
 
-| Period | Net P&L | Sharpe | Maximum daily drawdown |
-|---|---:|---:|---:|
-| 2023 | $1,047,838 | 3.742 | -$16,043 |
-| 2024 | $81,214 | 0.211 | -$334,584 |
-| 2025 | $368,214 | 1.184 | -$188,246 |
-| 2026 to Nov | $681,551 | 1.914 | -$248,338 |
-| Total | $2,178,817 | 1.595 | -$334,584 |
+Each year shows the actual period covered. The 2026 column is a partial year.
 
-## Risk
+[Monthly](data/strategies/core/monthly.csv) · [Annual](data/strategies/core/annual.csv) · [Capital](data/strategies/core/capital.csv) · [Daily](data/strategies/core/daily.csv) · [Weekly](data/strategies/core/weekly.csv)
 
-The worst day was January 18, 2024 (-$58,631). The weakest month was June 2026 (-$199,563). [Annual risk breakdown](data/risk/stress.csv)
+## Risks and coverage
 
-Includes modeled auction fees. Financing, price impact and overhead are excluded.
+This version uses revised expected awards and a modeled cost allowance. Whole-unit simulations lose the positive rolling-year result in 22% to 30% of draws. A ten-business-day capital delay lowers modeled return to 23.86%.
 
-## Data
+Historical simulations cannot establish executable volume or future returns. Only independently verified observations from this same strategy may extend the record. No prospective results are included.
 
-[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Summary](data/core/summary.csv)
+[Contact CurrentIQ](mailto:info@currentiq.app) · [CurrentIQ](https://currentiq.app/)
