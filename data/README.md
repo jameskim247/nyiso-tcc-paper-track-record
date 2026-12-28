@@ -8,7 +8,7 @@ All amounts use US dollars. Returns are decimal fractions. Negative drawdowns me
 - [Capital](strategies/core/capital.csv) records modeled funding and the denominator used for returns.
 - [Daily](strategies/core/daily.csv) shows reconstructed delivery accruals. [Weekly](strategies/core/weekly.csv) groups them by ISO week and clips boundary weeks to the observed dates.
 
-This version uses revised expected awards and a modeled cost allowance. Whole-unit simulations lose the positive rolling-year result in 22% to 30% of draws. A ten-business-day capital delay lowers modeled return to 23.86%.
+The replay assumes advance payments can fund later obligations. A ten-business-day delay reduces modeled return to 24.40%. Without reuse, funding rises to $3.43M and return falls to 21.03%.
 
 [Methodology](../methodology.md) · [Commitments](../commitments.csv) · [File checksums](../release.json)
 

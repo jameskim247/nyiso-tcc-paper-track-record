@@ -5,23 +5,23 @@
   "files": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".github/workflows/checks.yml": "2ec80145b1eda793f55a9e81cd03a5b9383450fdb2b6ed29109f39bc9cffc5e9",
-    "README.md": "0a56dc21440ee3d653ad5d39cff6bf8ad3ab82e52abe62bc09c7fa0db521889a",
+    "README.md": "670a2a2cf20ec6d27dd3ef09853dedc53994d172af85a2a35ea0bb62ec7661ce",
     "assets/currentiq.png": "a76db173b8e895a6a73d12e6e072ffc90c73e9a17caadd01307e4b4ea91b3825",
-    "assets/performance.png": "bc07873d80a274ff5854d5d80af04cbbf8789f3a319355d6f445b9b85893ceb2",
+    "assets/performance.png": "8f091898c4d4257b0f5debe66779746dd6a3cf4163e17aacf29db5c2b1d23244",
     "commitments.csv": "b385da313306b8cbb4805e8041b1c12a7d9a1d7c80ed6344240233dd894ed070",
-    "data/README.md": "7a58c9e6e0d617e8be1fbe0bc13acb9992ea5a261d907abbc98efb08a81dba7a",
-    "data/strategies/core/annual.csv": "4d8d56108ece3bee1862750dc486325fb008541b17912b9aeb9433497e5c5ee7",
-    "data/strategies/core/capital.csv": "4a0f4ec9eda4f10c61dbe41d37169b55c6d28015ad245d3630e8b644e84edf0d",
-    "data/strategies/core/daily.csv": "c142304228e0de43497748f0ff08d353d47a778489a0d2b49ccafc412f257ad7",
-    "data/strategies/core/monthly.csv": "d624f07f97104a19ad155f9b4d80ec2a90918f43c6cda871dee5a53850aa99c9",
-    "data/strategies/core/performance.csv": "d61c39a3c4cf0e38e8ea737ec7fccaf1ca77df10264ceaba4dcbc0e631085764",
-    "data/strategies/core/weekly.csv": "9c6cff736163d9c83caab707588ff01444754843b134e6c9d87c3287d84410cc",
-    "investor-brief.pdf": "6f16b1cd6fc1ecaf66521c2cba31f8d57d7a10768da9c4f03e8223360a590fac",
-    "methodology.md": "ee79c4aaba61d014df9041b66b920e954f201fada6c021431844561b7012908f",
-    "scripts/verify.py": "9eb0df2c2400551a6a700a9cdaf674a1dcd8c1d719ffd3ad3cbef04f4c704e9f"
+    "data/README.md": "159c79fa3ee098dd716463d9e6d2af7fc613854301ce425beb48b091f75c9154",
+    "data/strategies/core/annual.csv": "5c304d50248b5a140c5230143c56511de93d626a5ade9740292eda417bea8c8d",
+    "data/strategies/core/capital.csv": "814de0b684968706e37e69eb3494411a3b8414b4019a7b6b578361583ea2ba26",
+    "data/strategies/core/daily.csv": "ecbcaaf4d357cec2628b8f24c2e30192ac7295eb50c9ca059677b3620fe2f086",
+    "data/strategies/core/monthly.csv": "2ae0232019cf9734604dea8b467ce4ece1b1c8045bed97028ad3c62b2f3459db",
+    "data/strategies/core/performance.csv": "86f71f797207aa1b1d83c209ecd74bf9b6647a41a8ebe898863dd26b0b83ca28",
+    "data/strategies/core/weekly.csv": "e6cc170b5e5f9c7ece2905d052de518f2d4a9acb1bb299007962a2e81978faae",
+    "investor-brief.pdf": "5d8f5a38c30fbd5fa2304a47e53ed537c64ec419a9ff358beba120d4e968ef33",
+    "methodology.md": "d0ba5d45808680a2711c5cfd59f93793b56d5e2f4348e439296676b0c586c972",
+    "scripts/verify.py": "bf1ae3119edc7b0e62ce619d7bea97339776b85db62b82b9bf919c3b1cfeef6e"
   },
   "months": 47,
   "product": "NYISO TCC",
   "provisional_funding_months": [],
-  "release": "2026.12-r1"
+  "release": "2026.12-r2"
 }
