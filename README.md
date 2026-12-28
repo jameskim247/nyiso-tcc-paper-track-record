@@ -7,6 +7,10 @@ After modeled auction execution and settlement charges. We selected this strateg
 
 [One-page brief](investor-brief.pdf) · [Records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-ftr-trading)
 
+**Record change · December 27, 2026.** This simulation replaces the [previous report](https://github.com/jameskim247/nyiso-tcc-paper-track-record/tree/5ffed2a1b166280e1f8fd434b2a59d4c054c96c4). Its results stand alone. Earlier figures and paper decisions are excluded.
+
+Historical results use holder information that the prospective process cannot reproduce at bid time. The paper process uses available public data instead. The reported capital return also depends on the treatment of advance payments.
+
 ## Results
 
 | Strategy | P&L / year | Sharpe | ROC | Max drawdown | Worst month | Positive months |
